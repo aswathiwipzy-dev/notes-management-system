@@ -1,0 +1,63 @@
+# api call to create an user
+###
+POST  http://127.0.0.1:8000/notes/register/ 
+Content-Type: application/json
+
+{
+    "username":"user1",
+    "email":"user1@gmail.com",
+    "password":"user1"
+}
+
+# api call for token generation
+###
+POST http://127.0.0.1:8000/notes/token/ 
+Content-Type: application/json
+
+{
+    "username":"user1",
+    "password":"user1"
+}
+
+# api call for list notes 
+###
+GET http://127.0.0.1:8000/notes/list/ 
+Accept: application/json
+ Authorization: Token a416e9f2c0fe194a11d1b2d6d7c572b96683ae9a
+
+# api call for creating notes 
+###
+POST http://127.0.0.1:8000/notes/create/ 
+Content-Type: application/json
+Authorization: Token a416e9f2c0fe194a11d1b2d6d7c572b96683ae9a
+
+{
+    "title":"DJANGORESTFRAMEWORK",
+    "description":"DRF is a toolkit built in django used to build RESTfull APIS."
+}
+
+# api call for retrieving
+###
+GET http://127.0.0.1:8000/notes/retrieve/3/
+Accept: application/json
+Authorization: Token a416e9f2c0fe194a11d1b2d6d7c572b96683ae9a
+ 
+# api call for updating notes
+###
+PUT http://127.0.0.1:8000/notes/update/3/
+Content-Type: application/json
+Authorization: Token a416e9f2c0fe194a11d1b2d6d7c572b96683ae9a
+
+{
+  "id": 3,
+  "title": "Django Rest Framework",
+  "description": "DRF is a toolkit built in django used to build RESTfull APIS."
+}
+
+# api call for delete the notes 
+###
+DELETE http://127.0.0.1:8000/notes/delete/3 
+Accept: application/json
+Authorization: Token a416e9f2c0fe194a11d1b2d6d7c572b96683ae9a
+
+
